@@ -2842,7 +2842,7 @@ def append_shell_frame(frames, f, fid, flow_file, flow_src, common):
                     "kind": "filesystem",
                     "levels": {"directory": VAR_BACKUP, "file": "kotori_*.dump"},
                 },
-                "detail": "`-mtime +7` に当たるもの (GNU の find で、経過日数の端数を切り捨てて 7 より大きい = 8 日以上前)",
+                "detail": "`-mtime +7` に当たるもの (GNU の find では 8 日以上前、BSD の find では 7 日 (7×24 時間) を超えたもの)",
                 "evidence": ev(script, sh.marks["prune"]),
             },
             # 外部のコマンドの読み書きは、呼ぶ側の段に書く (プロファイルの context.md の決まり)
@@ -2892,7 +2892,7 @@ def append_shell_frame(frames, f, fid, flow_file, flow_src, common):
                     "kind": "filesystem",
                     "levels": {"directory": VAR_LOG_JOBS, "file": JOB_LOG_GLOB},
                 },
-                "detail": "`-mtime +1` に当たるログ (GNU の find で、経過日数の端数を切り捨てて 1 より大きい = 2 日以上前) を find で選ぶ",
+                "detail": "`-mtime +1` に当たるログ (GNU の find では 2 日以上前、BSD の find では 1 日 (24 時間) を超えたもの) を find で選ぶ",
                 "evidence": ev(script, sh.marks["gzip"]),
             },
             {
@@ -2942,7 +2942,7 @@ def append_shell_frame(frames, f, fid, flow_file, flow_src, common):
                     "kind": "filesystem",
                     "levels": {"directory": VAR_LOG_JOBS, "file": "*.log.gz"},
                 },
-                "detail": "`-mtime +30` に当たるもの (GNU の find で、経過日数の端数を切り捨てて 30 より大きい = 31 日以上前)",
+                "detail": "`-mtime +30` に当たるもの (GNU の find では 31 日以上前、BSD の find では 30 日 (30×24 時間) を超えたもの)",
                 "evidence": ev(script, sh.marks["prune"]),
             },
         ]
