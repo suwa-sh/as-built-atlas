@@ -61,6 +61,9 @@ BIN_LEGACY_PRICING = "bin/legacy_pricing"
 IF_WRITES_ENABLED = "    if not args.dry_run:"
 VAR_LOG_JOBS = "var/log/jobs"
 JOB_LOG_GLOB = "*.log"  # ジョブのログのファイル名の形 (rotate_logs が扱う)
+JOB_LOG_GZ_GLOB = (
+    "*.log.gz"  # 圧縮したジョブのログのファイル名の形 (rotate_logs が扱う)
+)
 
 
 HERE = Path(__file__).resolve().parent
@@ -2910,7 +2913,7 @@ def append_shell_frame(frames, f, fid, flow_file, flow_src, common):
                 "status": "fact",
                 "resource": {
                     "kind": "filesystem",
-                    "levels": {"directory": VAR_LOG_JOBS, "file": "*.log.gz"},
+                    "levels": {"directory": VAR_LOG_JOBS, "file": JOB_LOG_GZ_GLOB},
                 },
                 "detail": "gzip の出力",
                 "evidence": ev(script, sh.marks["gzip"]),
@@ -2930,7 +2933,7 @@ def append_shell_frame(frames, f, fid, flow_file, flow_src, common):
                 "status": "fact",
                 "resource": {
                     "kind": "filesystem",
-                    "levels": {"directory": VAR_LOG_JOBS, "file": "*.log.gz"},
+                    "levels": {"directory": VAR_LOG_JOBS, "file": JOB_LOG_GZ_GLOB},
                 },
                 "detail": "消す対象を find で選ぶ",
                 "evidence": ev(script, sh.marks["prune"]),
@@ -2940,7 +2943,7 @@ def append_shell_frame(frames, f, fid, flow_file, flow_src, common):
                 "status": "fact",
                 "resource": {
                     "kind": "filesystem",
-                    "levels": {"directory": VAR_LOG_JOBS, "file": "*.log.gz"},
+                    "levels": {"directory": VAR_LOG_JOBS, "file": JOB_LOG_GZ_GLOB},
                 },
                 "detail": "`-mtime +30` に当たるもの (GNU の find では 31 日以上前、BSD の find では 30 日 (30×24 時間) を超えたもの)",
                 "evidence": ev(script, sh.marks["prune"]),
