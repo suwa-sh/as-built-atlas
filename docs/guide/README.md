@@ -63,5 +63,5 @@ skill は、エージェントが頼まれた内容に合わせて選びます�
 | 対象のコードが進んだ | 新しいコミットを指定して「分析を進めて」と頼む。案を承認する。前の結果と比べる | skill `abatlas-run-analysis`。コマンド `impact`、`propose`、`approve`、`diff` | [対象のコードが進んだら更新する](update-analysis.md) |
 | 個人情報の列を洗い出す | 「データの辞書を作って」と頼む。区分の案を確かめて承認する | skill `abatlas-classify-data`。コマンド `dictionary` | [個人情報の列を洗い出す](data-dictionary.md) |
 | 自分のシステムに合わせる | プロファイルを写して直す | コマンド `validate profile`、`enumerate` | [プロファイルを自分のシステムに合わせる](customize-profile.md) |
-| 配布物を新しくする | 更新のコマンドを実行する | コマンド `upgrade`。形式の項目名が変わった版では `migrate` も | [配布物を新しくする](upgrade.md) |
+| 配布物を新しくする | 更新のコマンドを実行する | コマンド `upgrade`。形式の項目名が変わった版では `migrate` も | [配布物を新しくする](upgrade.md)、[移行ガイド](migration.md) (版ごとにやること) |
 | エージェントの精度を測る | 見本の正解と突き合わせる | コマンド `evaluate` | [エージェントの精度を測る](evaluate.md) |

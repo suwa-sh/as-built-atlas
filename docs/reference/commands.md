@@ -35,7 +35,7 @@ docker run --rm -v "$PWD:/ws/analysis" -w /ws/analysis ghcr.io/suwa-sh/as-built-
 | 分析結果を表 (CSV) にするだけで、集計表は作らない | `docker compose run --rm abatlas etl analysis --out <CSV を書く場所>` |
 | 画面・API・MCP を起動する | `docker compose up -d api` (画面は <http://localhost:8765>、MCP は <http://localhost:8765/mcp>)。中で動くのは `abatlas serve <分析リポジトリ>` ([api.md](api.md)) |
 | MCP を、標準入出力でつなぐ | `abatlas mcp --api <API の URL>`。別のプロセスで動いている API を呼ぶ ([api.md](api.md) の「MCP」)。`abatlas` はコンテナの中のコマンドなので、ホストからは直接は呼べない。分析リポジトリでは、ふつうは上の行の <http://localhost:8765/mcp> を使う |
-| 配布物を更新する | `docker compose pull && docker compose run --rm abatlas upgrade . && docker compose run --rm abatlas build . && docker compose up -d --force-recreate api` (順番と、版ごとにほかにやることは、手引きの [配布物を新しくする](../guide/upgrade.md)。版ごとの一覧は、as-built-atlas のリポジトリの `CHANGELOG.md` の「更新の手順」) |
+| 配布物を更新する | `docker compose pull && docker compose run --rm abatlas upgrade . && docker compose run --rm abatlas build . && docker compose up -d --force-recreate api` (順番と、版ごとにほかにやることは、手引きの [配布物を新しくする](../guide/upgrade.md)。版ごとにやることは、[移行ガイド](../guide/migration.md)) |
 | 分析結果を、正解か別の分析結果と突き合わせる | `docker compose run --rm abatlas evaluate <results> --truth <truth> [--json]` ([examples.md](examples.md) の「突き合わせ」) |
 | 前の形式のファイルを、いまの形式に移す | `docker compose run --rm abatlas migrate . --dry-run` で、書き換わるファイルを見てから、`docker compose run --rm abatlas migrate .` |
 

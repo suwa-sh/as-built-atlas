@@ -243,7 +243,8 @@ flowchart TB
 | 文書 | 内容 |
 |---|---|
 | [docs/guide/](docs/guide/README.md) | 手引き。人が何をすると何が手に入るか、その途中でどの skill とコマンドが動くか |
-| [CHANGELOG.md](CHANGELOG.md) | 版ごとの変更と、更新で手を動かすこと |
+| [CHANGELOG.md](CHANGELOG.md) | 版ごとの変更 |
+| [docs/guide/migration.md](docs/guide/migration.md) | 移行ガイド。版ごとに、更新で手を動かすこと |
 | [docs/reference/](docs/reference/README.md) | 仕様。コマンド、作業定義、分析結果の形式、集計表、API と MCP、プロファイル、見本 |
 | [docs/architecture/](docs/architecture/README.md) | 仕組みの説明。全体像と考え方、分析リポジトリと配布物、データの流れ、画面の作り |
 | [examples/kotori-books/](examples/kotori-books/README.md) | 見本の対象システムの説明と、正解に入れてある「不明」の見どころ |

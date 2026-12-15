@@ -238,7 +238,8 @@ The following guides are in Japanese.
 | For users | Contents |
 |---|---|
 | [User guide](docs/guide/README.md) | What you do at each stage, which skills and commands run, and what you get |
-| [Changelog](CHANGELOG.md) | Changes and upgrade instructions by version |
+| [Changelog](CHANGELOG.md) | Changes by version |
+| [Migration guide](docs/guide/migration.md) | What to do when you upgrade, by version |
 | [Reference](docs/reference/README.md) | Commands, work definition, result format, tables, API and MCP, profiles, and samples |
 | [Architecture](docs/architecture/README.md) | Overview and design principles, analysis repositories, data flow, and how the web app is assembled |
 | [Kotori Books](examples/kotori-books/README.md) | The sample system and the deliberately unresolved questions in its ground truth |
