@@ -12,7 +12,7 @@ RUN apt-get update \
     && rm -f /usr/local/lib/python3.12/ensurepip/_bundled/pip-*.whl \
     && git config --system safe.directory '*'
 FROM os-updates
-COPY --from=ghcr.io/astral-sh/uv:0.13.9 /uv /uvx /bin/
+COPY --from=ghcr.io/astral-sh/uv:0.13.15 /uv /uvx /bin/
 
 WORKDIR /opt/abatlas
 ENV UV_LINK_MODE=copy UV_COMPILE_BYTECODE=1 PYTHONDONTWRITEBYTECODE=1
